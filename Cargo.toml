@@ -1,14 +1,28 @@
 [package]
 name = "eff_shadergen"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-description = "Builds Smash Ultimate effect shaders (Maxwell vertex and pixel halves) from emitter settings"
-publish = false
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.95"
+repository = "https://github.com/Common-Leap/eff_shadergen"
+readme = "README.md"
+description = "Builds Smash Ultimate effect shaders (Maxwell vertex and pixel programs) from a part's settings"
 
 [dependencies]
-effect_library.workspace = true
-eff_wgpu.workspace = true
+effect_library = "1.1.5"
+eff_wgpu = { git = "https://github.com/Common-Leap/eff_wgpu", rev = "cfe493ec71141fc6bf26546505ffde4bbb68b89c" }
 
 [dev-dependencies]
-naga.workspace = true
+naga = { version = "30.0.2", features = ["wgsl-in"] }
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.dev]
+opt-level = 1
+# Line tables are enough for a backtrace; full debug info made each test binary half a gigabyte.
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"
